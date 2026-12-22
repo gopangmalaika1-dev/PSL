@@ -1,0 +1,1027 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSL Translator</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f8f1;
+            color: #203b30;
+        }
+
+        /* LANDING PAGE */
+
+        #welcomePage {
+            min-height: 100vh;
+        }
+
+        .main-nav {
+            height: 85px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8f8f1;
+            border-bottom: 1px solid #e1e7df;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #174b3a;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-logo {
+            background: #174b3a;
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 15px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #365b49;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #0c8a65;
+        }
+
+        .nav-button {
+            background: #174b3a;
+            color: white !important;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .hero {
+            min-height: 570px;
+            padding: 65px 8%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-content .small-tag {
+            display: inline-block;
+            padding: 9px 15px;
+            background: #e5eee5;
+            color: #286348;
+            border-radius: 30px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(40px, 5vw, 65px);
+            line-height: 1.12;
+            color: #174b3a;
+            margin: 0 0 22px;
+        }
+
+        .hero-content h1 span {
+            color: #39916d;
+        }
+
+        .hero-content p {
+            color: #65766b;
+            line-height: 1.8;
+            max-width: 480px;
+            font-size: 16px;
+        }
+
+        .hero-button {
+            margin-top: 25px;
+            padding: 15px 25px;
+            background: #174b3a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .hero-button:hover {
+            background: #26745a;
+        }
+
+        /* REAL SIGN LANGUAGE SLIDESHOW */
+
+        .hero-visual {
+            background: #e7eee5;
+            padding: 18px;
+            border-radius: 22px;
+            box-shadow: 0 15px 40px rgba(23,75,58,0.10);
+            overflow: hidden;
+        }
+
+        .slide-image {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            display: block;
+            border-radius: 15px;
+            transition: opacity 0.5s ease;
+        }
+
+        .slide-caption {
+            padding: 18px 8px 5px;
+            text-align: center;
+            color: #174b3a;
+            font-weight: bold;
+            min-height: 45px;
+        }
+
+        .slide-dots {
+            text-align: center;
+            padding-top: 12px;
+        }
+
+        .slide-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            margin: 0 4px;
+            background: #b8c9bd;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .slide-dot.active {
+            background: #174b3a;
+            width: 22px;
+            border-radius: 10px;
+        }
+
+        .section {
+            padding: 75px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading h2 {
+            color: #174b3a;
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: #748078;
+        }
+
+        .about-card {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid #e4e9e1;
+            text-align: center;
+            line-height: 1.9;
+            color: #65766b;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .step-card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid #e4e9e1;
+        }
+
+        .step-number {
+            color: #39916d;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .step-card h3 {
+            color: #174b3a;
+        }
+
+        .step-card p {
+            color: #718078;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .cta-section {
+            margin: 30px 8% 75px;
+            padding: 55px 25px;
+            text-align: center;
+            background: #174b3a;
+            color: white;
+            border-radius: 18px;
+        }
+
+        .cta-section h2 {
+            font-size: 32px;
+        }
+
+        .cta-section p {
+            color: #d6e4d9;
+        }
+
+        .cta-section button {
+            margin-top: 18px;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            color: #174b3a;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .main-footer {
+            padding: 25px;
+            text-align: center;
+            color: #718078;
+            border-top: 1px solid #e1e7df;
+            font-size: 13px;
+        }
+
+        /* TRANSLATOR PAGE */
+
+        #appPage {
+            display: none;
+            min-height: 100vh;
+            background: #f8f8f1;
+        }
+
+        .translator-header {
+            min-height: 105px;
+            padding: 18px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: #ffffff;
+            border-bottom: 1px solid #dce6dc;
+            box-shadow: 0 3px 15px rgba(23,75,58,0.04);
+        }
+
+        .translator-brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-icon {
+            width: 49px;
+            height: 49px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #174b3a;
+            color: white;
+            border-radius: 13px;
+            font-weight: bold;
+        }
+
+        .brand-text h2 {
+            margin: 0 0 5px;
+            font-size: 20px;
+            color: #174b3a;
+        }
+
+        .brand-text span {
+            color: #829087;
+            font-size: 11px;
+        }
+
+        .translator-heading {
+            text-align: center;
+        }
+
+        .translator-heading h1 {
+            font-size: 23px;
+            color: #174b3a;
+            margin: 0 0 7px;
+        }
+
+        .translator-heading p {
+            margin: 0;
+            color: #849087;
+            font-size: 12px;
+        }
+
+        .home-btn {
+            padding: 12px 19px;
+            background: #174b3a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .home-btn:hover {
+            background: #26745a;
+        }
+
+        .translator-container {
+            max-width: 1250px;
+            width: 90%;
+            margin: 35px auto 60px;
+        }
+
+        .welcome-heading {
+            margin-bottom: 25px;
+        }
+
+        .welcome-heading h2 {
+            color: #174b3a;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .welcome-heading p {
+            color: #7b887f;
+            font-size: 14px;
+        }
+
+        .translator-workspace {
+            display: grid !important;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) !important;
+            grid-template-rows: auto !important;
+            align-items: stretch !important;
+            gap: 22px !important;
+            width: 100%;
+        }
+
+        .camera-panel,
+        .gesture-panel {
+            background: white;
+            border: 1px solid #e1e9e0;
+            border-radius: 16px;
+            padding: 25px;
+            min-width: 0;
+            box-shadow: 0 7px 25px rgba(23,75,58,0.04);
+        }
+
+        .camera-panel {
+            grid-column: 1 !important;
+            grid-row: 1 !important;
+        }
+
+        .gesture-panel {
+            grid-column: 2 !important;
+            grid-row: 1 !important;
+        }
+
+        .panel-heading {
+            margin-bottom: 20px;
+        }
+
+        .panel-heading h3 {
+            color: #174b3a;
+            font-size: 19px;
+            margin: 0 0 7px;
+        }
+
+        .panel-heading p {
+            color: #89958c;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .video-container {
+            width: 100%;
+            background: #172b23;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            position: relative;
+        }
+
+        #camera,
+        #output {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        #output {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .camera-controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .camera-controls button {
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        #startBtn {
+            background: #174b3a;
+            color: white;
+        }
+
+        #stopBtn {
+            background: #e8eee8;
+            color: #315b46;
+        }
+
+        #status {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #64806e;
+        }
+
+        .guide-intro {
+            color: #758379;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .guide-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            padding: 17px 0;
+            border-bottom: 1px solid #edf0eb;
+        }
+
+        .guide-number {
+            min-width: 37px;
+            height: 37px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #eaf1e9;
+            color: #28704f;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .guide-item h4 {
+            margin: 1px 0 6px;
+            color: #28543d;
+            font-size: 14px;
+        }
+
+        .guide-item p {
+            margin: 0;
+            color: #829087;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .recognition-panel {
+            grid-column: 1 / -1 !important;
+            grid-row: 2 !important;
+            margin-top: 22px;
+            padding: 25px;
+            background: white;
+            border: 1px solid #e1e9e0;
+            border-radius: 16px;
+            box-shadow: 0 7px 25px rgba(23,75,58,0.04);
+        }
+
+        .recognition-panel h3 {
+            color: #174b3a;
+            margin: 0 0 15px;
+        }
+
+        #result {
+            min-height: 65px;
+            padding: 18px;
+            background: #f1f5ef;
+            color: #174b3a;
+            border-radius: 10px;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        #speakBtn {
+            margin-top: 15px;
+            padding: 12px 22px;
+            background: #174b3a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 850px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                max-width: 600px;
+                width: 100%;
+                margin: auto;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .translator-header {
+                flex-wrap: wrap;
+            }
+
+            .translator-heading {
+                order: 3;
+                width: 100%;
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .translator-workspace {
+                grid-template-columns: 1fr !important;
+            }
+
+            .camera-panel,
+            .gesture-panel {
+                grid-column: 1 !important;
+                grid-row: auto !important;
+            }
+
+            .recognition-panel {
+                grid-column: 1 !important;
+                grid-row: auto !important;
+            }
+
+            .nav-links a:not(.nav-button) {
+                display: none;
+            }
+
+            .hero {
+                padding: 45px 6%;
+            }
+        }
+
+/* SENTENCE BUILDER */
+
+.sentence-builder {
+    margin-top: 22px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e1e9e0;
+    border-radius: 16px;
+    box-shadow: 0 7px 25px rgba(23,75,58,0.04);
+}
+
+.sentence-builder h3 {
+    color: #174b3a;
+    margin: 0 0 8px;
+}
+
+.sentence-description {
+    color: #89958c;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+#sentenceOutput {
+    min-height: 75px;
+    padding: 20px;
+    background: #f1f5ef;
+    color: #174b3a;
+    border-radius: 10px;
+    font-size: 19px;
+    line-height: 1.6;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.sentence-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.sentence-controls button {
+    padding: 12px 19px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+#undoWordBtn {
+    background: #e8eee8;
+    color: #315b46;
+}
+
+#clearSentenceBtn {
+    background: #f5e9e5;
+    color: #92533e;
+}
+
+#speakSentenceBtn {
+    background: #174b3a;
+    color: white;
+}
+
+    </style>
+</head>
+
+<body>
+
+<!-- LANDING PAGE -->
+
+<section id="welcomePage">
+
+    <nav class="main-nav">
+        <div class="nav-brand">
+            <div class="nav-logo">PSL</div>
+            PSL Translator
+        </div>
+
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#how">How It Works</a>
+            <a class="nav-button" onclick="openTranslator()">Try Translator</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-content">
+            <span class="small-tag">Pakistan Sign Language Recognition</span>
+
+            <h1>Every Hand<br>Has A <span>Voice.</span></h1>
+
+            <p>
+                Breaking communication barriers through technology.
+                Our PSL Translator helps recognize Pakistan Sign Language
+                gestures and convert them into readable text and speech.
+            </p>
+
+            <button class="hero-button" onclick="openTranslator()">
+                Explore Translator →
+            </button>
+        </div>
+
+        <!-- THREE REAL SIGN LANGUAGE PHOTOS -->
+
+        <div class="hero-visual">
+            <img
+                id="slideImage"
+                class="slide-image"
+                src="https://psl.org.pk/_next/image?q=75&url=%2Fimages%2Fabout.jpg&w=1080"
+                alt="Pakistan Sign Language"
+            >
+
+            <div class="slide-caption" id="slideCaption">
+                Pakistan Sign Language
+            </div>
+
+            <div class="slide-dots">
+                <span class="slide-dot active"></span>
+                <span class="slide-dot"></span>
+                <span class="slide-dot"></span>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="section" id="about">
+
+        <div class="section-heading">
+            <h2>About The Project</h2>
+            <p>Technology bringing people closer together.</p>
+        </div>
+
+        <div class="about-card">
+            PSL Translator is a machine learning based web application
+            designed to recognize Pakistan Sign Language gestures through
+            hand landmark detection. It aims to make communication easier
+            by translating recognized gestures into text and speech.
+        </div>
+
+    </section>
+
+    <section class="section" id="how">
+
+        <div class="section-heading">
+            <h2>How It Works</h2>
+            <p>A simple process to translate sign language gestures.</p>
+        </div>
+
+        <div class="steps">
+
+            <div class="step-card">
+                <span class="step-number">STEP 01</span>
+                <h3>Capture Gesture</h3>
+                <p>
+                    The camera captures your hand gestures in real time.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">STEP 02</span>
+                <h3>Recognize Sign</h3>
+                <p>
+                    Hand landmarks are processed by the machine learning model.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">STEP 03</span>
+                <h3>Get Translation</h3>
+                <p>
+                    The recognized sign is displayed as text and can be spoken.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="cta-section">
+        <h2>Ready to Give Every Gesture a Voice?</h2>
+        <p>Try the PSL Translator and explore real-time gesture recognition.</p>
+        <button onclick="openTranslator()">Start Translating →</button>
+    </section>
+
+    <footer class="main-footer">
+        PSL Translator | Machine Learning Project
+    </footer>
+
+</section>
+
+
+<!-- TRANSLATOR PAGE -->
+
+<section id="appPage">
+
+    <header class="translator-header">
+
+        <div class="translator-brand">
+            <div class="brand-icon">PSL</div>
+
+            <div class="brand-text">
+                <h2>PSL Translator</h2>
+                <span>Every Hand Has A Voice</span>
+            </div>
+        </div>
+
+        <div class="translator-heading">
+            <h1>Sign Language Translator</h1>
+            <p>Real-Time Pakistan Sign Language Recognition</p>
+        </div>
+
+        <button class="home-btn" onclick="backToHome()">
+            ← Back to Home
+        </button>
+
+    </header>
+
+
+    <main class="translator-container">
+
+        <div class="welcome-heading">
+            <h2>Let's Start Translating</h2>
+            <p>Position your hand in front of the camera to begin recognition.</p>
+        </div>
+
+
+        <div class="translator-workspace">
+
+            <!-- CAMERA PANEL -->
+
+            <div class="camera-panel">
+
+                <div class="panel-heading">
+                    <h3>Live Camera</h3>
+                    <p>Position your hand clearly inside the frame.</p>
+                </div>
+
+                <div class="video-container">
+                    <video id="camera" autoplay playsinline></video>
+                    <canvas id="output"></canvas>
+                </div>
+
+                <div class="camera-controls">
+                    <button id="startBtn">Start Camera</button>
+                    <button id="stopBtn">Stop Camera</button>
+                </div>
+
+                <p id="status">Camera is currently off.</p>
+
+            </div>
+
+
+            <!-- GUIDE PANEL -->
+
+            <div class="gesture-panel">
+
+                <div class="panel-heading">
+                    <h3>Recognition Guide</h3>
+                    <p>Follow these tips for better recognition.</p>
+                </div>
+
+                <p class="guide-intro">
+                    For accurate gesture detection, make sure your hand
+                    is visible and positioned properly.
+                </p>
+
+                <div class="guide-item">
+                    <div class="guide-number">01</div>
+                    <div>
+                        <h4>Hand Position</h4>
+                        <p>Keep your hand inside the camera frame.</p>
+                    </div>
+                </div>
+
+                <div class="guide-item">
+                    <div class="guide-number">02</div>
+                    <div>
+                        <h4>Good Lighting</h4>
+                        <p>Make sure your hand is clearly visible.</p>
+                    </div>
+                </div>
+
+                <div class="guide-item">
+                    <div class="guide-number">03</div>
+                    <div>
+                        <h4>Clear Background</h4>
+                        <p>Avoid objects blocking your hand.</p>
+                    </div>
+                </div>
+
+                <div class="guide-item">
+                    <div class="guide-number">04</div>
+                    <div>
+                        <h4>Hold Your Gesture</h4>
+                        <p>Keep the gesture steady for recognition.</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- RECOGNITION RESULT -->
+
+            <div class="recognition-panel">
+
+                <h3>Recognition Result</h3>
+
+                <div id="result">
+                    Waiting for gesture...
+                </div>
+
+                <button id="speakBtn">
+                    Speak Result
+                </button>
+                
+<div class="sentence-builder">
+
+    <h3>Sentence Builder</h3>
+
+    <p class="sentence-description">
+        Your recognized words will appear here and build into a complete sentence.
+    </p>
+
+    <div id="sentenceOutput">
+        Your sentence will appear here...
+    </div>
+
+    <div class="sentence-controls">
+
+        <button id="undoWordBtn">Undo Last Word</button>
+
+        <button id="clearSentenceBtn">Clear Sentence</button>
+
+        <button id="speakSentenceBtn">Speak Sentence</button>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</section>
+
+
+<!-- MEDIAPIPE LIBRARIES -->
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"
+    crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+    crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"
+    crossorigin="anonymous"></script>
+
+
+<!-- PAGE NAVIGATION AND SLIDESHOW -->
+
+<script>
+
+    function openTranslator() {
+        document.getElementById("welcomePage").style.display = "none";
+        document.getElementById("appPage").style.display = "block";
+        window.scrollTo(0, 0);
+    }
+
+    function backToHome() {
+        document.getElementById("appPage").style.display = "none";
+        document.getElementById("welcomePage").style.display = "block";
+        window.scrollTo(0, 0);
+    }
+
+    const slides = [
+        {
+            image: "https://psl.org.pk/_next/image?q=75&url=%2Fimages%2Fabout.jpg&w=1080",
+            caption: "Pakistan Sign Language"
+        },
+        {
+           image: "https://images.unsplash.com/photo-1543269865-cbf427effbad?w=1080",
+caption: "Real-Time Sign Language Communication"
+        },
+        {
+            image: "https://cloudfront-us-east-2.images.arcpublishing.com/reuters/2U5OHILVSZMINCVK5QYJRS37S4.jpg",
+            caption: "Building an Inclusive Community"
+        }
+    ];
+
+    let currentSlide = 0;
+
+    function showSlide() {
+        const image = document.getElementById("slideImage");
+        const caption = document.getElementById("slideCaption");
+        const dots = document.querySelectorAll(".slide-dot");
+
+        currentSlide = (currentSlide + 1) % slides.length;
+
+        image.style.opacity = "0";
+
+        setTimeout(() => {
+            image.src = slides[currentSlide].image;
+            caption.textContent = slides[currentSlide].caption;
+            image.style.opacity = "1";
+        }, 250);
+
+        dots.forEach((dot, index) => {
+            dot.classList.toggle("active", index === currentSlide);
+        });
+    }
+
+    setInterval(showSlide, 4000);
+
+</script>
+
+
+<!-- EXISTING MACHINE LEARNING CAMERA SCRIPT -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
